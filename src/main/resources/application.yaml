@@ -1,14 +1,74 @@
+
+
 spring:
   application:
-    name: demo
+    name: user-service
+  # H2 Database Configuration
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  datasource:
+    url: jdbc:h2:mem:funappdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  # Security Configuration
   security:
     user:
-      name: user
-      password: password
+      name: admin
+      password: admin123
+      roles: ADMIN
 
+# OpenAPI Configuration
 springdoc:
   api-docs:
-    path: api-docs
+    path: /api-docs
   swagger-ui:
     path: /swagger-ui.html
-    operationsSorter: alpha
+    tags-sorter: alpha
+    operations-sorter: method
+
+# Logging Configuration
+logging:
+  level:
+    org.springframework.security: DEBUG
+    SpringBootMain: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
+    include-exception: false
+
+# Application Information
+info:
+  app:
+    name: FunApp User Service
+    description: User management service with security
+    version: 1.0.0
+    created-by: Bhumswrang
+    created-at: "2025-08-14 18:22:38"
+
+# Management Endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
