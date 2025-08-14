@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Spring Boot API
+  description: API Documentation for Spring Boot Application
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local server
+paths:
+  /:
+    get:
+      tags:
+        - Controller
+      operationId: home
+      summary: Get home page
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Its Home Page of Spring Boot Application"
+  /hello:
+    get:
+      tags:
+        - Controller
+      operationId: hello
+      summary: Get hello message
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Hello, Its Bhum"
